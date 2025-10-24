@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Register Class (Teacher Only)</h2>
+<form method="post">
+  <label>Class Name:</label><input type="text" name="class_name">
+  <label>Representative:</label><input type="text" name="representative">
+  <label>Students (comma separated):</label><input type="text" name="students">
+  <label>Student Password (same for all):</label><input type="password" name="student_pw">
+  <button class="btn">Save</button>
+</form>
+{% endblock %}
+<style>
+form{display:flex;flex-direction:column;max-width:400px;}
+label{margin-top:10px;margin-bottom:5px;}
+</style>

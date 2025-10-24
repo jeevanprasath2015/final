@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>School App</title>
+  <style>
+    body{font-family:Arial;background:#f5f7fb;margin:0;padding:20px;}
+    .container{max-width:720px;margin:auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 3px 8px rgba(0,0,0,0.1);}
+    .btn{background:#2563eb;color:white;padding:8px 12px;border-radius:5px;text-decoration:none;}
+    .logout{float:right;color:red;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color:#333;">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

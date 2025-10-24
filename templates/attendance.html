@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Attendance - {{ class_name }}</h2>
+
+{% if role == "teacher" %}
+<form method="post">
+  {% for s in info.students %}
+    <input type="checkbox" name="present" value="{{ s }}"> {{ s }}<br>
+  {% endfor %}
+  <button class="btn">Save Attendance</button>
+</form>
+{% endif %}
+
+<h3>Previous Records</h3>
+{% for date, record in records.items() %}
+  <p><b>{{ date }}:</b> Present - {{ record.present|join(', ') }}</p>
+{% endfor %}
+{% endblock %}
+<style>
+form{display:flex;flex-direction:column;max-width:300px;}
+label{margin-top:10px;margin-bottom:5px;}
+.btn{margin-top:15px;}
+</style>

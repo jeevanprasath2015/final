@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<a href="{{ url_for('logout') }}" class="logout">Logout</a>
+
+{% if role == "teacher" %}
+  <a href="{{ url_for('register') }}" class="btn">Register Class</a>
+  <a href="{{ url_for('change_password') }}" class="btn">Change Password</a>
+  <h3>Your Classes</h3>
+  {% for cname, info in data.items() %}
+    <div style="border:1px solid #ddd;padding:10px;margin:8px 0;">
+      <strong>{{ cname }}</strong><br>
+      Representative: {{ info.representative }}<br>
+      Students: {{ info.students|join(", ") }}<br>
+      <a href="{{ url_for('class_info', class_name=cname) }}" class="btn">Edit Class</a>
+      <a href="{{ url_for('attendance', class_name=cname) }}" class="btn">Attendance</a>
+    </div>
+  {% endfor %}
+{% else %}
+  <p><b>Class:</b> {{ data.class }}</p>
+  <p><b>Representative:</b> {{ data.rep }}</p>
+  <p><b>Attendance:</b> {{ data.percent }}%</p>
+{% endif %}
+{% endblock %}
+<style>
+.btn{margin-right:10px;}
+.logout{float:right;color:red;text-decoration:none;}
+</style>

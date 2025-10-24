@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Activities — {{ class_name }}</h2>
+
+  {% if role == 'teacher' %}
+    <form method="post">
+      <label>Date: <input type="date" name="date" required></label>
+      <label>Note<br><textarea name="note" rows="6" style="width:100%;"></textarea></label>
+      <div style="text-align:center"><button class="btn" type="submit">Save</button></div>
+    </form>
+  {% else %}
+    <p>Activities for {{ class_name }}</p>
+  {% endif %}
+
+  <h3>Saved Activities</h3>
+  {% if activities %}
+    <ul>
+      {% for d, note in activities.items() %}
+        <li><strong>{{ d }}:</strong> {{ note }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">No activities recorded.</p>
+  {% endif %}
+
+  <p><a href="{{ url_for('dashboard') }}">Back</a></p>
+{% endblock %}
+<style>
+  form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 600px;
+      margin: auto;
+  }
+  label {
+      font-size: 16px;
+  }
+  input[type="date"], textarea {
+      padding: 8px;
+      font-size: 14px;
+      margin-top: 5px;
+  }
+  .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      text-decoration: none;
+      color: white;
+      background-color: #007bff;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+  }
+  .btn:hover {
+      background-color: #0056b3;
+  }

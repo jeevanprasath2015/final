@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Class Info: {{ class_name }}</h2>
+<form method="post">
+  <label>Representative:</label>
+  <input type="text" name="representative" value="{{ info.representative }}">
+  <label>Students (comma separated):</label>
+  <input type="text" name="students" value="{{ info.students|join(', ') }}">
+  {% if role == "teacher" %}
+  <button class="btn">Save Changes</button>
+  {% endif %}
+</form>
+
+{% if role == "teacher" %}
+  <a href="{{ url_for('change_password') }}" class="btn">Change Password</a>
+{% endif %}
+{% endblock %}
+<style>
+form{display:flex;flex-direction:column;max-width:400px;}
+label{margin-top:10px;margin-bottom:5px;}
+.btn{margin-top:15px;}
+</style>
